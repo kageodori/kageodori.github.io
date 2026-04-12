@@ -1087,6 +1087,17 @@ img {
   color: var(--accent2);
 }
 
+.blog-empty {
+  text-align: center;
+  padding: 60px 0;
+}
+
+.blog-empty p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+}
+
 /* ── Contact ── */
 .contact-inner {
   text-align: center;
