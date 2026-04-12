@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>OGP画像生成</title></head>
+<body style="background:#111;color:#fff;font-family:sans-serif;padding:20px;">
+<h2>OGP画像生成ツール</h2>
+<p>下の画像を右クリック →「名前を付けて画像を保存」→ <code>ogp.png</code> として保存してください。</p>
+<canvas id="c" width="1200" height="630"></canvas>
+<script>
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+
+// 背景
+ctx.fillStyle = '#0a0a0f';
+ctx.fillRect(0, 0, 1200, 630);
+
+// グラデーション装飾
+const g1 = ctx.createRadialGradient(200, 300, 0, 200, 300, 400);
+g1.addColorStop(0, 'rgba(108,92,231,0.15)');
+g1.addColorStop(1, 'transparent');
+ctx.fillStyle = g1;
+ctx.fillRect(0, 0, 1200, 630);
+
+const g2 = ctx.createRadialGradient(1000, 350, 0, 1000, 350, 350);
+g2.addColorStop(0, 'rgba(0,206,201,0.12)');
+g2.addColorStop(1, 'transparent');
+ctx.fillStyle = g2;
+ctx.fillRect(0, 0, 1200, 630);
+
+// テキスト描画（画像読み込み後）
+function drawText() {
+  // Light Novel Author
+  ctx.fillStyle = '#00cec9';
+  ctx.font = '300 16px sans-serif';
+  ctx.letterSpacing = '4px';
+  ctx.textAlign = 'center';
+  ctx.fillText('LIGHT NOVEL AUTHOR', 600, 100);
+
+  // 名前
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '700 64px serif';
+  ctx.fillText('鹿毛おどり', 600, 180);
+
+  // サブテキスト
+  ctx.fillStyle = 'rgba(255,255,255,0.4)';
+  ctx.font = '300 18px sans-serif';
+  ctx.fillText('kageodori.github.io', 600, 580);
+}
+
+// 書影を読み込んで描画
+const cover1 = new Image();
+const cover2 = new Image();
+let loaded = 0;
+
+function onLoad() {
+  loaded++;
+  if (loaded < 2) return;
+
+  // 書影1（左）
+  const h = 340;
+  const w1 = (cover1.width / cover1.height) * h;
+  const w2 = (cover2.width / cover2.height) * h;
+  const gap = 40;
+  const totalW = w1 + gap + w2;
+  const startX = (1200 - totalW) / 2;
+  const startY = 220;
+
+  // 影
+  ctx.shadowColor = 'rgba(0,0,0,0.5)';
+  ctx.shadowBlur = 30;
+  ctx.shadowOffsetY = 10;
+
+  ctx.drawImage(cover1, startX, startY, w1, h);
+  ctx.drawImage(cover2, startX + w1 + gap, startY, w2, h);
+
+  ctx.shadowColor = 'transparent';
+
+  drawText();
+}
+
+cover1.onload = onLoad;
+cover2.onload = onLoad;
+cover1.src = 'cover1.png';
+cover2.src = 'cover2.png';
+</script>
+</body>
+</html>

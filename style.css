@@ -442,6 +442,18 @@ img {
   box-shadow: 0 6px 20px rgba(230, 67, 96, 0.3);
 }
 
+.work-link--detail {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--text);
+}
+
+.work-link--detail:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-2px);
+}
+
 .work-tag {
   display: inline-block;
   padding: 4px 16px;
@@ -460,6 +472,140 @@ img {
 .work-card--accent2 .work-tag {
   background: rgba(0, 206, 201, 0.15);
   color: var(--accent2);
+}
+
+/* ── 作品詳細ページ ── */
+.work-detail {
+  padding-top: 100px;
+  padding-bottom: 80px;
+}
+
+.work-detail-back {
+  display: inline-block;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 40px;
+  transition: color var(--transition);
+}
+
+.work-detail-back:hover {
+  color: var(--accent1);
+}
+
+.work-detail-hero {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 48px;
+  margin-bottom: 60px;
+  align-items: start;
+}
+
+.work-detail-cover img {
+  width: 100%;
+  border-radius: var(--radius);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+}
+
+.work-detail-info .work-label {
+  margin-bottom: 12px;
+}
+
+.work-detail-title {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.work-detail-desc {
+  margin: 24px 0;
+}
+
+.work-detail-desc p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 2;
+  margin-bottom: 12px;
+}
+
+.work-detail-quote {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  line-height: 2.2;
+  color: var(--text);
+  border-left: 3px solid var(--accent1);
+  padding-left: 24px;
+  margin: 0;
+}
+
+.work-detail-quote p {
+  margin-bottom: 16px;
+  color: var(--text);
+}
+
+.work-detail-quote p:last-child {
+  margin-bottom: 0;
+}
+
+.work-detail-synopsis {
+  margin-top: 36px;
+}
+
+.work-detail-synopsis-title {
+  font-size: 0.8rem;
+  font-weight: 300;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.work-detail-synopsis p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 2.2;
+  margin-bottom: 16px;
+}
+
+.work-detail-dialogue {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--text) !important;
+  padding: 8px 0;
+}
+
+.work-detail-gallery {
+  margin-top: 60px;
+}
+
+.work-detail-gallery-title {
+  font-size: 0.8rem;
+  font-weight: 300;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 768px) {
+  .work-detail-hero {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .work-detail-cover {
+    max-width: 220px;
+    margin: 0 auto;
+  }
+
+  .work-detail-title {
+    font-size: 1.4rem;
+  }
 }
 
 /* ── Gallery ── */
@@ -986,6 +1132,43 @@ img {
 .contact-btn--outline:hover {
   background: var(--gradient1);
   border-color: transparent;
+}
+
+/* ── Xタイムライン ── */
+.contact-timeline {
+  margin-top: 60px;
+  max-width: 550px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.contact-timeline-title {
+  font-size: 0.8rem;
+  font-weight: 300;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.3);
+  margin-bottom: 20px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.contact-timeline-title::before,
+.contact-timeline-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.contact-timeline-embed {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius);
+  padding: 16px;
+  overflow: hidden;
 }
 
 /* ── Footer ── */

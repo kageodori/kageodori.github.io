@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>ファビコン生成</title></head>
+<body style="background:#333;color:#fff;font-family:sans-serif;padding:40px;">
+<h2>ファビコン生成ツール</h2>
+<p>下の画像を右クリック →「名前を付けて画像を保存」→ <code>favicon.png</code> として kage-odori-hp フォルダに保存してください。</p>
+<div style="display:flex;gap:40px;align-items:end;margin-top:32px;">
+  <div>
+    <p>512x512（実寸）</p>
+    <canvas id="c1" width="512" height="512" style="border:1px solid #555;"></canvas>
+  </div>
+  <div>
+    <p>プレビュー（32px相当）</p>
+    <canvas id="c1" width="512" height="512" style="border:1px solid #555;width:32px;height:32px;image-rendering:auto;"></canvas>
+  </div>
+</div>
+<script>
+document.querySelectorAll('canvas').forEach(canvas => {
+  const ctx = canvas.getContext('2d');
+  const s = 512;
+
+  // 背景：ダークにパープルのグラデーション
+  const bg = ctx.createRadialGradient(s*0.5, s*0.4, 0, s*0.5, s*0.5, s*0.6);
+  bg.addColorStop(0, '#1a1a2e');
+  bg.addColorStop(1, '#0a0a0f');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, s, s);
+
+  // 角丸（見た目用の装飾ライン）
+  const r = 80;
+  ctx.beginPath();
+  ctx.roundRect(4, 4, s-8, s-8, r);
+  ctx.strokeStyle = 'rgba(108, 92, 231, 0.4)';
+  ctx.lineWidth = 6;
+  ctx.stroke();
+
+  // 微妙な光彩
+  const glow = ctx.createRadialGradient(s*0.5, s*0.35, 0, s*0.5, s*0.45, s*0.5);
+  glow.addColorStop(0, 'rgba(108, 92, 231, 0.12)');
+  glow.addColorStop(1, 'transparent');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, s, s);
+
+  // 「影」テキスト
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+
+  // テキストの影
+  ctx.shadowColor = 'rgba(108, 92, 231, 0.6)';
+  ctx.shadowBlur = 30;
+
+  // グラデーション文字
+  const textGrad = ctx.createLinearGradient(s*0.3, s*0.2, s*0.7, s*0.8);
+  textGrad.addColorStop(0, '#ffffff');
+  textGrad.addColorStop(0.5, '#d0d0f0');
+  textGrad.addColorStop(1, '#a0a0d0');
+
+  ctx.fillStyle = textGrad;
+  ctx.font = '700 320px "Noto Serif JP", serif';
+  ctx.fillText('影', s*0.5, s*0.52);
+
+  ctx.shadowColor = 'transparent';
+});
+</script>
+</body>
+</html>
