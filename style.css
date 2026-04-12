@@ -1096,6 +1096,8 @@ img {
   font-size: 0.95rem;
   color: var(--text-muted);
   letter-spacing: 0.1em;
+  text-align: center;
+  width: 100%;
 }
 
 /* ── Contact ── */
