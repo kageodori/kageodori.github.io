@@ -1378,3 +1378,8 @@ img {
     padding: 80px 0;
   }
 }
+
+/* 準備中の新シリーズ */
+.work-card--accent3:hover { box-shadow: 0 20px 60px var(--accent3-glow); }
+.work-card--accent3 .work-tag { background: rgba(253, 121, 168, 0.15); color: var(--accent3); }
+.work-card--accent3 .work-cover-placeholder { background: var(--gradient3); }
