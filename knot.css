@@ -1,0 +1,43 @@
+/* 結び糸の飾り（見出し・ラベル・経歴・書き下ろし枠・ボタン）。トップページ専用で style.css と season-winter.css の後に読み込む */
+:root {
+  --thread: #f0718a;
+  --bow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='170 0 100 56' fill='none' stroke='%23f0718a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23f0718a55' d='M218 22C200 2 172 1 174 14S202 28 218 24'/%3E%3Cpath fill='%23f0718a55' d='M222 22C238 0 270 2 266 15S238 29 222 24'/%3E%3Cpath d='M218 25C212 36 204 40 198 52M222 25C229 35 233 42 246 49'/%3E%3Cellipse cx='220' cy='23' rx='5' ry='4.4' fill='%23f0718a'/%3E%3C/svg%3E");
+  --font-knot: 'Klee One', var(--font-serif);
+}
+/* 見出し */
+.section-title { font-family: var(--font-knot); font-weight: 600; font-size: 1.95rem; margin-bottom: 44px; padding-bottom: 64px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 56' fill='none' stroke='%23f0718a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 30C50 10 88 40 130 27S190 20 218 23'/%3E%3Cpath d='M222 23C250 18 272 34 312 25S392 12 436 28'/%3E%3Cpath d='M218 22C200 2 172 1 174 14S202 28 218 24'/%3E%3Cpath d='M222 22C238 0 270 2 266 15S238 29 222 24'/%3E%3Cpath d='M218 25C212 36 204 40 198 52M222 25C229 35 233 42 246 49'/%3E%3Cellipse cx='220' cy='23' rx='5' ry='4.4' fill='%23f0718a'/%3E%3C/svg%3E") center bottom / min(440px, 100%) 56px no-repeat; }
+.section-title-en { font-family: var(--font-knot); font-weight: 600; font-size: 1.05rem; letter-spacing: .06em; text-transform: none; margin-bottom: 2px; }
+.work-label, .contact-timeline-title { font-family: var(--font-knot); font-weight: 600; font-size: .95rem; letter-spacing: .04em; text-transform: none; }
+.work-label, .winter .contact-timeline-title { color: var(--accent3); }
+/* 作品のハンコ */
+.work-card .work-tag { font-family: 'Shippori Mincho', var(--font-serif); font-size: .8rem; letter-spacing: .06em; color: #ff9d8c; background: none; border: 2px solid; border-radius: 3px; outline: 1px solid; outline-offset: 2px; padding: 2px 10px; margin: 4px 0 0 4px; transform: rotate(-3deg); }
+/* 荷札 */
+.original .original-badge, .news .news-cat { font-family: var(--font-knot); font-weight: 600; letter-spacing: .03em; text-transform: none; color: #4a3540; background: radial-gradient(circle at 13px 50%, #8a4a5c 0 3px, transparent 3.6px), #f6ead8; border-radius: 0; clip-path: polygon(10px 0, 100% 0, 100% 100%, 10px 100%, 0 70%, 0 30%); padding: 4px 14px 4px 25px; }
+.original .original-badge { font-size: .95rem; }
+.news .news-cat { font-size: .82rem; }
+/* トップ：肩書きの両脇に糸、ボタンは縫い目 */
+.hero .hero-sub { display: flex; align-items: center; justify-content: center; gap: 14px; white-space: nowrap; font-family: var(--font-knot); font-weight: 600; font-size: 1.15rem; letter-spacing: .06em; text-transform: none; color: var(--accent3); }
+.hero .hero-sub::before, .hero .hero-sub::after { content: ''; flex: 0 1 72px; height: 16px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 16' fill='none' stroke='%23f0718a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 10C12 5 20 5 28 9C36 13 45 13 45 7C45 2 37 2 37 7C37 13 50 13 70 7'/%3E%3C/svg%3E") center / contain no-repeat; }
+.hero .hero-sub::after { transform: scaleX(-1); }
+.hero .hero-cta { font-family: var(--font-knot); font-weight: 600; font-size: 1.05rem; letter-spacing: .04em; padding: 15px 40px; border: 1.5px solid var(--thread); border-radius: 14px; outline: 1.5px dashed rgba(255, 213, 221, .6); outline-offset: -8px; background: rgba(255, 255, 255, .05); }
+.hero .hero-cta:hover { color: #fff; background: #bf4565; border-color: var(--thread); box-shadow: 0 8px 24px rgba(240, 113, 138, .25); }
+.hero .hero-scroll span { font-family: var(--font-knot); font-size: .85rem; letter-spacing: .06em; }
+.hero .hero-scroll-line { background: linear-gradient(to bottom, var(--thread), transparent); }
+/* 経歴：細い縫い目と小さなボタン */
+.about .timeline { border-left: 0; padding-left: 28px; background: repeating-linear-gradient(to bottom, rgba(255, 179, 196, .45) 0 5px, transparent 5px 10px) 5px 12px / 1.5px calc(100% - 40px) no-repeat; }
+.about .timeline li::before { left: -28px; top: 8px; width: 12px; height: 12px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Ccircle cx='6' cy='6' r='5.5' fill='%23ffc2ce'/%3E%3Ccircle cx='4.2' cy='6' r='1' fill='%236a4460'/%3E%3Ccircle cx='7.8' cy='6' r='1' fill='%236a4460'/%3E%3C/svg%3E") center / contain no-repeat; }
+.about .timeline-year { font-family: var(--font-knot); font-size: .95rem; }
+/* 書き下ろし：縫い目の枠から荷札を糸で吊るす */
+.original .original-card { border: 1.5px solid var(--thread); border-radius: 18px; outline: 2px dashed rgba(255, 194, 206, .5); outline-offset: -12px; padding: 56px 36px 44px; }
+.original .original-card::before { content: ''; position: absolute; z-index: 1; left: 50%; top: 0; width: 14px; height: 68px; margin-left: -7px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 68' fill='none' stroke='%23f0718a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 0C3 16 2 34 4 50S6 62 7 66M7 0C10 18 12 34 10 50S8 62 7 66'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+.original .original-badge { background: radial-gradient(circle at 50% 11px, #8a4a5c 0 3px, transparent 3.6px), #f6ead8; clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%, 0 12px); padding: 18px 18px 5px; }
+.original-card-glow { display: none; }
+/* 切れ込みの入ったリボン */
+.original .original-btn { font-family: var(--font-knot); font-size: 1rem; letter-spacing: .04em; padding: 11px 44px; border-radius: 0; background: repeating-linear-gradient(90deg, #ffd5dd 0 6px, transparent 6px 11px) 0 4px / 100% 1.5px no-repeat, repeating-linear-gradient(90deg, #ffd5dd 0 6px, transparent 6px 11px) 0 calc(100% - 4px) / 100% 1.5px no-repeat, #bf4565; clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 50%, 100% 100%, 0 100%, 14px 50%); }
+/* Mail・X */
+.contact .contact-links { gap: 28px; }
+.contact .contact-links .contact-btn { position: relative; font-family: var(--font-knot); font-weight: 600; font-size: 1.05rem; letter-spacing: .04em; min-width: 176px; padding: 18px 34px; text-align: center; color: #fff; background: #bf4565; border: 1.5px solid var(--thread); border-radius: 14px; outline: 1.5px dashed rgba(255, 213, 221, .75); outline-offset: -8px; }
+.contact .contact-links .contact-btn--outline { background: rgba(255, 255, 255, .07); }
+.contact .contact-links .contact-btn:hover { color: #fff; background: #cf5474; border-color: var(--thread); box-shadow: 0 8px 24px rgba(240, 113, 138, .25); }
+.contact .contact-links .contact-btn::before { content: ''; position: absolute; left: -16px; top: -13px; width: 50px; height: 28px; background: var(--bow) center / contain no-repeat; transform: rotate(-24deg); transition: transform var(--transition); }
+.contact .contact-links .contact-btn:hover::before { transform: rotate(-12deg) scale(1.12); }
