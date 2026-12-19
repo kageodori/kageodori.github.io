@@ -24,8 +24,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700;900&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="season-winter.css">
 </head>
-<body>
+<body class="winter">
 
 <!-- ナビゲーション -->
 <nav class="nav" id="nav">
@@ -252,8 +253,16 @@
 <section class="section blog" id="blog">
   <div class="container">
     <h2 class="section-title"><span class="section-title-en">Blog</span>ブログ</h2>
-    <div class="blog-empty">
-      <p>記事の準備中です。お楽しみに。</p>
+    <div class="blog-grid">
+      <article class="blog-card">
+        <time class="blog-date">2026.12.19</time>
+        <h3 class="blog-title">2026年の振り返り</h3>
+        <p class="blog-excerpt">
+          今年も一年、お疲れ様でした！<br>
+          『指結びの錬金術師』2巻のこと、今年あったこと、来年のこと。
+        </p>
+        <a href="blog-2026.html" class="blog-read">続きを読む</a>
+      </article>
     </div>
   </div>
 </section>
@@ -305,5 +314,6 @@
 </script>
 
 <script src="script.js"></script>
+<script src="season-winter.js"></script>
 </body>
 </html>
