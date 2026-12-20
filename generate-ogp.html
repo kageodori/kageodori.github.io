@@ -1,85 +1,14 @@
 <!DOCTYPE html>
-<html><head><meta charset="UTF-8"><title>OGP画像生成</title></head>
-<body style="background:#111;color:#fff;font-family:sans-serif;padding:20px;">
-<h2>OGP画像生成ツール</h2>
-<p>下の画像を右クリック →「名前を付けて画像を保存」→ <code>ogp.png</code> として保存してください。</p>
-<canvas id="c" width="1200" height="630"></canvas>
-<script>
-const canvas = document.getElementById('c');
-const ctx = canvas.getContext('2d');
-
-// 背景
-ctx.fillStyle = '#0a0a0f';
-ctx.fillRect(0, 0, 1200, 630);
-
-// グラデーション装飾
-const g1 = ctx.createRadialGradient(200, 300, 0, 200, 300, 400);
-g1.addColorStop(0, 'rgba(108,92,231,0.15)');
-g1.addColorStop(1, 'transparent');
-ctx.fillStyle = g1;
-ctx.fillRect(0, 0, 1200, 630);
-
-const g2 = ctx.createRadialGradient(1000, 350, 0, 1000, 350, 350);
-g2.addColorStop(0, 'rgba(0,206,201,0.12)');
-g2.addColorStop(1, 'transparent');
-ctx.fillStyle = g2;
-ctx.fillRect(0, 0, 1200, 630);
-
-// テキスト描画（画像読み込み後）
-function drawText() {
-  // Light Novel Author
-  ctx.fillStyle = '#00cec9';
-  ctx.font = '300 16px sans-serif';
-  ctx.letterSpacing = '4px';
-  ctx.textAlign = 'center';
-  ctx.fillText('LIGHT NOVEL AUTHOR', 600, 100);
-
-  // 名前
-  ctx.fillStyle = '#ffffff';
-  ctx.font = '700 64px serif';
-  ctx.fillText('鹿毛おどり', 600, 180);
-
-  // サブテキスト
-  ctx.fillStyle = 'rgba(255,255,255,0.4)';
-  ctx.font = '300 18px sans-serif';
-  ctx.fillText('kageodori.github.io', 600, 580);
-}
-
-// 書影を読み込んで描画
-const cover1 = new Image();
-const cover2 = new Image();
-let loaded = 0;
-
-function onLoad() {
-  loaded++;
-  if (loaded < 2) return;
-
-  // 書影1（左）
-  const h = 340;
-  const w1 = (cover1.width / cover1.height) * h;
-  const w2 = (cover2.width / cover2.height) * h;
-  const gap = 40;
-  const totalW = w1 + gap + w2;
-  const startX = (1200 - totalW) / 2;
-  const startY = 220;
-
-  // 影
-  ctx.shadowColor = 'rgba(0,0,0,0.5)';
-  ctx.shadowBlur = 30;
-  ctx.shadowOffsetY = 10;
-
-  ctx.drawImage(cover1, startX, startY, w1, h);
-  ctx.drawImage(cover2, startX + w1 + gap, startY, w2, h);
-
-  ctx.shadowColor = 'transparent';
-
-  drawText();
-}
-
-cover1.onload = onLoad;
-cover2.onload = onLoad;
-cover1.src = 'cover1.png';
-cover2.src = 'cover2.png';
-</script>
-</body>
-</html>
+<!-- リンクカード用の画像(1200x630)の元。Edgeのヘッドレスで撮影する:
+     msedge --headless=new --window-size=1200,630 --hide-scrollbars --virtual-time-budget=8000 --screenshot=(保存先の絶対パス) (このファイルのfile:// URL)
+     絵を変えたらファイル名も変えて og:image / twitter:image を書き換える(同じ名前だとXに古い絵が残る) -->
+<html lang="ja"><head><meta charset="UTF-8"><title>OGP画像</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet"><style>
+*{margin:0;box-sizing:border-box}html,body{width:1200px;height:630px;overflow:hidden}
+body{position:relative;color:#f3f1f7;background:linear-gradient(to bottom,#1c2447 0%,#2b3160 34%,#443b6c 64%,#6a4870 86%,#7c4c62 100%)}canvas{position:absolute;inset:0}
+.sub{font:600 27px 'Klee One';letter-spacing:.05em;color:#ffb3c4}h1{font:700 94px/1.35 'Noto Serif JP';letter-spacing:.04em;margin-right:-.04em;white-space:nowrap}
+.bow{display:block;height:56px}.tag{font:400 26px 'Noto Serif JP';letter-spacing:.06em;color:#e4e0ee}.url{font:600 26px 'Klee One';letter-spacing:.04em;color:#ffd98a}
+img{border-radius:3px;box-shadow:0 12px 30px rgba(12,14,40,.5)}
+.t{position:absolute;left:0;right:0;top:112px;text-align:center}.sub{font-size:34px}h1{font-size:150px}.bow{width:560px;height:72px;margin:10px auto 24px}.tag{font-size:34px}</style></head><body><canvas id="c" width="1200" height="630"></canvas><div class="t"><p class="sub">Light Novel Author</p><h1>鹿毛おどり</h1><svg class="bow" viewBox="0 0 440 56" fill="none" stroke="#f0718a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 30C50 10 88 40 130 27S190 20 218 23"/><path d="M222 23C250 18 272 34 312 25S392 12 436 28"/><path d="M218 22C200 2 172 1 174 14S202 28 218 24"/><path d="M222 22C238 0 270 2 266 15S238 29 222 24"/><path d="M218 25C212 36 204 40 198 52M222 25C229 35 233 42 246 49"/><ellipse cx="220" cy="23" rx="5" ry="4.4" fill="#f0718a"/></svg><p class="tag">言葉の先に、まだ見ぬ世界を。</p></div><script>
+let s=20261220;const r=()=>(s=s*48271%2147483647)/2147483647,c=document.getElementById('c').getContext('2d'),[x0,x1,y0,y1]=[170, 1030, 100, 510];c.fillStyle='#fff';
+for(let i=0;i<110;i++){c.globalAlpha=.25+r()*.5;const x=r()*1200,y=r()*630,d=.8+r()**2*2.6;if(x>x0&&x<x1&&y>y0&&y<y1)continue;c.beginPath();c.arc(x,y,d,0,6.3);c.fill()}</script></body></html>
