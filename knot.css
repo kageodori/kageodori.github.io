@@ -20,6 +20,7 @@
 .hero .hero-sub::before, .hero .hero-sub::after { content: ''; flex: 0 1 72px; height: 16px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 16' fill='none' stroke='%23f0718a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 10C12 5 20 5 28 9C36 13 45 13 45 7C45 2 37 2 37 7C37 13 50 13 70 7'/%3E%3C/svg%3E") center / contain no-repeat; }
 .hero .hero-sub::after { transform: scaleX(-1); }
 .hero .hero-cta { font-family: var(--font-knot); font-weight: 600; font-size: 1.05rem; letter-spacing: .04em; padding: 15px 40px; border: 1.5px solid var(--thread); border-radius: 14px; outline: 1.5px dashed rgba(255, 213, 221, .6); outline-offset: -8px; background: rgba(255, 255, 255, .05); }
+.hero .hero-cta::before { content: none; } /* 旧デザインの黄色い光を消す */
 .hero .hero-cta:hover { color: #fff; background: #bf4565; border-color: var(--thread); box-shadow: 0 8px 24px rgba(240, 113, 138, .25); }
 .hero .hero-scroll span { font-family: var(--font-knot); font-size: .85rem; letter-spacing: .06em; }
 .hero .hero-scroll-line { background: linear-gradient(to bottom, var(--thread), transparent); }
